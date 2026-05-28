@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오늘 뭐 먹지?</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <div class="brand">
+          <span class="brand__mark">W</span>
+          <span>WHAT TO EAT</span>
+        </div>
+        <nav class="nav-pills" aria-label="빠른 정보">
+          <span>GEGC</span>
+          <span>PAMIUS</span>
+          <span>LUNCH</span>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">PANGYO LUNCH SELECTOR</p>
+        <h1><span>오늘</span> 뭐 먹지?</h1>
+        <p class="hero__copy">
+          경기기업성장센터와 파미어스몰 식당 후보를 조건으로 좁히고, 마지막 선택만 랜덤에 맡깁니다.
+        </p>
+      </section>
+
+      <section class="picker-panel" aria-label="식당 뽑기">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">PRIMARY ACTION</p>
+            <h2>식당 뽑기</h2>
+          </div>
+          <button class="button button--ghost" type="button" id="resetButton">초기화</button>
+        </div>
+
+        <div class="filter-grid">
+          <label class="field">
+            <span>건물</span>
+            <select id="buildingFilter" name="buildingFilter">
+              <option value="">전체</option>
+              <option value="경기기업성장센터">경기기업성장센터</option>
+              <option value="파미어스몰">파미어스몰</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>카테고리</span>
+            <select id="categoryFilter" name="categoryFilter">
+              <option value="">전체</option>
+            </select>
+          </label>
+
+          <fieldset>
+            <legend>오늘의 기준</legend>
+            <div class="segmented" role="radiogroup" aria-label="오늘의 기준">
+              <label>
+                <input type="radio" name="mood" value="든든한" checked />
+                <span>든든한</span>
+              </label>
+              <label>
+                <input type="radio" name="mood" value="가볍게" />
+                <span>가벼운</span>
+              </label>
+              <label>
+                <input type="radio" name="mood" value="빠르게" />
+                <span>빠른</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>선호</legend>
+            <div class="checkbox-grid">
+              <label>
+                <input type="checkbox" name="preference" value="매콤한" />
+                <span>매콤한</span>
+              </label>
+              <label>
+                <input type="checkbox" name="preference" value="국물" />
+                <span>국물</span>
+              </label>
+              <label>
+                <input type="checkbox" name="preference" value="든든한" checked />
+                <span>든든한</span>
+              </label>
+              <label>
+                <input type="checkbox" name="preference" value="여럿이" />
+                <span>여럿이</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <details class="exclude-box">
+          <summary>
+            제외할 카테고리 <span id="excludedCount">0개 선택</span>
+          </summary>
+          <div class="exclude-grid" id="excludeList"></div>
+        </details>
+
+        <div class="restaurant-draw">
+          <button class="button button--primary" type="button" id="pickRestaurantButton">
+            식당 뽑기
+          </button>
+          <div class="restaurant-result" aria-live="polite">
+            <p class="eyebrow">RESULT</p>
+            <h2 id="menuName">식당 대기 중</h2>
+            <p id="menuReason">필터를 설정한 뒤 식당을 뽑아보세요. 필터를 비워두면 전체 후보에서 뽑습니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="category-board" aria-labelledby="category-board-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BROWSE BY CATEGORY</p>
+            <h2 id="category-board-title">카테고리별 식당</h2>
+          </div>
+          <p class="section-heading__count" id="resultCount"></p>
+        </div>
+
+        <div class="category-tool">
+          <div>
+            <strong id="categoryPickName">카테고리 대기 중</strong>
+            <p id="categoryPickText">보조 기능입니다. 식당 추천 필터에는 자동 반영하지 않습니다.</p>
+          </div>
+          <button class="button button--secondary" type="button" id="pickCategoryButton">
+            카테고리 뽑기
+          </button>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="카테고리"></div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
